@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mockup - Light Mode Center Layout</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow-x: hidden; 
+      overflow-y: auto; 
+      min-height: 100vh;
+      /* Warna dasar Putih ke Abu-abu muda */
+      background-color: #f8fafc; 
+      font-family: system-ui, sans-serif;
+      position: relative;
+    }
+
+    /* --- BACKGROUND --- */
+    .bg-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      
+      /* Light Mode Spotlight: Putih di tengah, Abu-abu di pinggir */
+      background: radial-gradient(
+        circle at 50% 50%, 
+        #ffffff 0%, 
+        #f1f5f9 40%, 
+        #cbd5e1 100%
+      );
+    }
+
+    /* --- GRID (Hitam Transparan) --- */
+    .bg-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      /* Grid line warna gelap (Slate-900) dengan opacity rendah */
+      background-image: 
+        linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      /* Masking agar grid hilang di pinggir */
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      z-index: 1; 
+    }
+
+    /* --- ORBS --- */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px); 
+      opacity: 0.6; /* Opacity normal tanpa screen blending */
+      z-index: 2; 
+      animation: float-orb 10s infinite ease-in-out alternate;
+    }
+
+    .orb-1 {
+      width: 40vw; height: 40vw; top: 10%; left: 10%; 
+      /* Biru Langit */
+      background: radial-gradient(circle, #38bdf8 0%, rgba(56, 189, 248, 0) 70%);
+    }
+
+    .orb-2 {
+      width: 40vw; height: 40vw; top: 10%; right: 10%; 
+      /* Kuning/Oranye */
+      background: radial-gradient(circle, #fbbf24 0%, rgba(251, 191, 36, 0) 70%);
+      animation-delay: -5s;
+    }
+
+    @keyframes float-orb {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-30px); }
+    }
+
+    /* --- CONTAINER --- */
+    .wrapper {
+      min-width: 100%;
+      min-height: 100vh; 
+      display: flex;
+      align-items: center; 
+      justify-content: center; 
+      perspective: 1000px; 
+      padding: 50px;
+      z-index: 10;
+    }
+
+    .scene {
+      position: relative;
+      width: 1000px; 
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    /* COMMON IMAGE STYLE */
+    .scene img {
+      position: absolute;
+      width: 800px; 
+      border-radius: 18px;
+      
+      /* Light Mode: Shadow lembut & Border Putih Tebal */
+      box-shadow: 
+        0 20px 50px rgba(0,0,0, 0.1), 
+        0 10px 20px rgba(0,0,0, 0.05);
+      
+      background: #ffffff;
+      border: 8px solid #ffffff; /* Border putih solid */
+      
+      object-fit: cover;
+      object-position: top left;
+    }
+
+    /* --- POSISI LAYOUT: STATIC CENTER HERO --- */
+
+    /* UI 1 (TENGAH - DEPAN) */
+    .scene img:nth-child(1) {
+      z-index: 10; 
+      transform: translateZ(50px); 
+      /* Tidak perlu filter brightness di light mode */
+      filter: none; 
+      /* Shadow sedikit lebih kuat untuk elemen utama */
+      box-shadow: 0 40px 80px rgba(0,0,0, 0.15), 0 0 0 1px rgba(0,0,0,0.05); 
+    }
+
+    /* UI 2 (KIRI - BELAKANG) */
+    .scene img:nth-child(2) {
+      z-index: 1; 
+      transform: translateX(-60%) translateZ(-100px) scale(0.85);
+      
+      /* Light mode: Gunakan opacity & desaturate agar tidak terlihat "kotor" */
+      filter: blur(1px) grayscale(20%); 
+      opacity: 0.8;
+    }
+
+    /* UI 3 (KANAN - BELAKANG) */
+    .scene img:nth-child(3) {
+      z-index: 1; 
+      transform: translateX(60%) translateZ(-100px) scale(0.85);
+      
+      filter: blur(1px) grayscale(20%);
+      opacity: 0.8;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-container">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div> 
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="wrapper">
+    <div class="scene">
+      <img src="img/inventory1.png" alt="Center UI">
+      <img src="img/inventory2.png" alt="Left UI">
+      <img src="img/inventory3.png" alt="Right UI">
+    </div>
+  </div>
+
+</body>
+</html>
